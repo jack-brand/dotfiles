@@ -6,7 +6,9 @@ autoload -Uz compinit
 compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 autoload -Uz colors && colors
 autoload -Uz zmv
-# autoload -Uz add-zsh-hook
+autoload -Uz vcs_info
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd vcs_info
 
 
 # History
@@ -15,6 +17,7 @@ HISTFILE="$XDG_CACHE_HOME/zsh/zsh_history"
 HISTCONTROL=ignoreboth
 HISTSIZE=5000
 SAVEHIST=5000
+
 
 # Options
 
@@ -35,6 +38,9 @@ stty stop undef # disable accidental <ctrl>+s
 zstyle ":completion:*" menu no  # completion: menu is unnecessary because of fzf-tab
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33  # completion: colorize menu
 zstyle ':completion:*' squeeze-slashes false # completion: allow /*/ expansion
+
+zstyle ':vcs_info:git:*' formats '%b'
+zstyle ':vcs_info:git:*' actionformats '%b|%a'
 
 
 # Plugins
@@ -73,6 +79,7 @@ bindkey '^h' backward-kill-word
 # green: "%F{2}"
 # blue: "%F{4}"
 # magenta: "%F{5}"
+# cyan: "%F{6}"
 # brightblack: "%F{8}"
 
 VIRTUAL_ENV_DISABLE_PROMPT=1
@@ -83,10 +90,11 @@ PS1=$'\n'
 PS1+='${VIRTUAL_ENV:+(}%F{8}${VIRTUAL_ENV:+${VIRTUAL_ENV:t}}%f${VIRTUAL_ENV:+) }'
 
 # [dir]
-PS1+="[%~] "
+PS1+="[%~]"
 
 # git_branch
-#PS1+='$(branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null); [[ -n $branch ]] && echo "\e[0;90m$branch\e[0m")'
+#PS1+='$(branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null); [[ -n $branch ]] && echo " %F{6}$branch%f")'
+PS1+='$([[ -n ${vcs_info_msg_0_} ]] && echo " (%F{6}${vcs_info_msg_0_}%f)")'
 
 PS1+=$'\n'
 

@@ -271,6 +271,7 @@ vim.opt.listchars = {
     extends = "›",
     precedes = "‹",
 }
+vim.opt.colorcolumn = "80"
 vim.opt.shortmess:append('I')
 
 vim.diagnostic.config({

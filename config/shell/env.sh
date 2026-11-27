@@ -51,10 +51,10 @@ latest_version() {
 }
 
 # LHAPDF
-if [[ -d "$HOME/hep/lhapdf" ]]; then
-    LHAPDF_VER=$(latest_version "$HOME/hep/lhapdf")
+if [[ -d "$HOME/.local/opt/lhapdf" ]]; then
+    LHAPDF_VER=$(latest_version "$HOME/.local/opt/lhapdf")
     if [[ -d "$HOME/hep/lhapdf/$LHAPDF_VER/bin" ]]; then
-        export PATH="$PATH:$HOME/hep/lhapdf/$LHAPDF_VER/bin"
+        export PATH="$PATH:$HOME/.local/opt/lhapdf/$LHAPDF_VER/bin"
         if command -v lhapdf-config &>/dev/null; then
             export LHAPDF_DATA_PATH="$(lhapdf-config --datadir)"
             export LHAPDF_DATADIR="$(lhapdf-config --datadir)"
@@ -62,9 +62,20 @@ if [[ -d "$HOME/hep/lhapdf" ]]; then
     fi
 fi
 
+# Pythia
+if [[ -d "$HOME/.local/opt/pythia" ]]; then
+    PYTHIA_VER=$(latest_version "$HOME/.local/opt/pythia")
+    if [[ -d "$HOME/.local/opt/pythia/$PYTHIA_VER/bin" ]]; then
+        export PATH="$PATH:$HOME/.local/opt/pythia/$PYTHIA_VER/bin"
+        if command -v pythia8-config &>/dev/null; then
+            export PYTHIA8="$(pythia8-config --prefix)"
+        fi
+    fi
+fi
+
+
 # MacOS
 if [[ "$(uname)" == "Darwin" ]]; then
-    # Homebrew
     case "$(uname -m)" in
         "arm64")
             BREWDIR="/opt/homebrew"
@@ -87,12 +98,23 @@ if [[ "$(uname)" == "Darwin" ]]; then
             export PATH="$BREWDIR/opt/vim/bin:$PATH"
         fi
 
+        if [[ -d "$BREWDIR/opt/llvm/bin" ]]; then
+            export PATH="$BREWDIR/opt/llvm/bin:$PATH"
+        fi
+
         export HOMEBREW_NO_AUTO_UPDATE=1
     fi
 
-    # Wolfram
     if [[ -d "/Applications/Wolfram.app/Contents/MacOS" ]]; then
         export PATH="$PATH:/Applications/Wolfram.app/Contents/MacOS"
+    fi
+fi
+
+if ! command -v python &>/dev/null; then
+    PYTHON="$(command -v python3)"
+    if [[ -n "$PYTHON" ]]; then
+        PYTHON_DIR="$(dirname "$PYTHON")"
+        ln -sf "$PYTHON" "$PYTHON_DIR/python"
     fi
 fi
 
