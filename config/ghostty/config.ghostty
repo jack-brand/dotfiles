@@ -14,7 +14,6 @@ macos-titlebar-style = tabs
 adjust-cursor-thickness = 2
 
 split-divider-color = #453d41
-
 unfocused-split-opacity = 1
 
 keybind = super+h=new_split:left
@@ -24,3 +23,9 @@ keybind = super+j=new_split:down
 
 keybind = super+[=previous_tab
 keybind = super+]=next_tab
+
+working-directory = ~/
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = false
+
