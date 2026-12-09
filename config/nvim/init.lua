@@ -56,11 +56,11 @@ local themes = {
     { 'pywal16', 'pywal16-nvim' },
 }
 
-local current_theme_index = 1
+local current_theme = 1
 
 _G.switch_theme = function()
-    current_theme_index = current_theme_index % #themes + 1
-    local colorscheme, lualine_theme = unpack(themes[current_theme_index])
+    current_theme = current_theme % #themes + 1
+    local colorscheme, lualine_theme = table.unpack(themes[current_theme])
     vim.cmd('colorscheme ' .. colorscheme)
     local ll_config = vim.deepcopy(lualine_config)
     ll_config.options.theme = lualine_theme
@@ -175,8 +175,8 @@ map('n', '<leader>z', '<Cmd>terminal<CR>', 'Open terminal')
 map('t', '<Esc>', '<C-\\><C-n>', 'Exit terminal mode')
 map('n', '<leader>e', '<Cmd>Lexplore<CR>', 'File tree')
 map('v', '<leader>/', '<Esc>/\\%V', 'Search in selection')
-map('v', '<leader>s', '<Esc><Cmd>%s/\\%V//g<Left><Left>', 'Replace all in selection')
-map('v', '<leader>r', '<Esc><Cmd>%s/\\%V//gc<Left><Left><Left>', 'Replace all in selection interactive')
+map('v', '<leader>s', '<Esc>:%s/\\%V/g<Left><Left>', 'Replace all in selection')
+map('v', '<leader>r', '<Esc>:%s/\\%V/gc<Left><Left><Left>', 'Replace all in selection interactive')
 
 -- Diagnostics
 map('n', '<leader>d', vim.diagnostic.open_float, 'Diagnostic')
@@ -204,24 +204,34 @@ end, 'Toggle relative line nums')
 
 -- OPTIONS
 
+vim.opt.termguicolors = true
+vim.g.c_syntax_for_h = true
+
 vim.opt.laststatus = 2  -- status line for each window
 vim.opt.showtabline = 1  -- show tabline if >1 tabs open
-vim.opt.ruler = false  -- disable extra numbering
 vim.opt.showmode = false  -- not needed due to lualine
 vim.opt.showcmd = false
+vim.opt.title = true -- window titlebar
+vim.opt.shortmess:append('I')
+
+vim.opt.ruler = false  -- disable extra numbering
 vim.opt.wrap = true
+vim.opt.cursorline = true  -- highlight current line
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.colorcolumn = "80"
+
 vim.opt.mouse = 'a'  -- enable mouse
 vim.opt.clipboard = 'unnamedplus'  -- system clipboard
+
 vim.opt.history = 100
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undofile = true
-vim.opt.cursorline = true  -- highlight current line
+
 vim.opt.ttyfast = true  -- fast scrolling
 vim.opt.smoothscroll = true
-vim.opt.title = true -- window titlebar
-vim.opt.number = true
-vim.opt.relativenumber = true
+
 vim.opt.numberwidth = 4
 vim.opt.smarttab = true
 vim.opt.autoindent = false
@@ -229,14 +239,18 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
-vim.opt.termguicolors = true
+
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+
 vim.opt.conceallevel = 0
 vim.opt.concealcursor = 'nc'
+
 vim.opt.splitkeep = 'screen'  -- stabilise window open/close
+
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
+
 vim.opt.list = true
 vim.opt.listchars = {
     space = "·",
@@ -246,21 +260,19 @@ vim.opt.listchars = {
     extends = "›",
     precedes = "‹",
 }
-vim.opt.colorcolumn = "80"
-vim.opt.shortmess:append('I')
+
 vim.opt.autocomplete = true
 vim.opt.complete:append('o')
 vim.opt.completeopt = { 'menuone', 'noselect' }
 vim.o.pumheight = 4
 -- vim.o.pumborder = 'rounded'
-
 vim.diagnostic.config({
     signs = false,
 })
 
 vim.g.netrw_liststyle = 3  -- tree view
 vim.g.netrw_banner = 0  -- hide header
-vim.g.netrw_winsize = 24  -- width
+vim.g.netrw_winsize = 42  -- width
 
 
 -- AUTOCMD
@@ -293,7 +305,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- Highlight text on yank
 vim.api.nvim_create_autocmd('TextYankPost', {
     callback = function()
-    vim.highlight.on_yank({ timeout = 300 })
+    vim.hl.on_yank({ timeout = 300 })
     end,
 })
 
@@ -409,12 +421,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Lsp
 
 vim.lsp.config('clangd', {
-    filetypes = { 'c', 'c.doxygen', 'cpp', 'cpp.doxygen', 'objc', 'objcpp',
-        'cuda', 'h', 'hpp' }
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp' },
 })
 
-vim.lsp.config('wolfram_lsp', {
-    filetypes = { 'mma', 'wl' },
+vim.lsp.config('ltex_plus', {
+    filetypes = { 'asciidoc', 'bib', 'context', 'gitcommit', 'html', 'org',
+        'pandoc', 'plaintex', 'quarto', 'mail', 'rmd', 'rnoweb', 'rst',
+        'superhtml', 'tex', 'latex', 'text', 'typst', 'xhtml' },
 })
 
 vim.lsp.enable({
@@ -482,29 +495,22 @@ require('Comment').setup({
     padding = true,
     -- Whether the cursor should stay at its position
     sticky = true,
-    -- Lines to be ignored while (un)comment
+    -- Lines to be ignored while comment toggle
     ignore = nil,
     -- LHS of toggle mappings in NORMAL mode
     toggler = {
-        --Line-comment toggle keymap
         line = 'gcc',
-        --Block-comment toggle keymap
         block = 'gb',
     },
     -- LHS of operator-pending mappings in NORMAL and VISUAL mode
     opleader = {
-        -- Line-comment keymap
         line = 'gcc',
-        -- Block-comment keymap
         block = 'gb',
     },
     -- LHS of extra mappings
     extra = {
-        -- Add comment on the line above
         above = 'gcO',
-        -- Add comment on the line below
         below = 'gco',
-        -- Add comment at the end of line
         eol = 'gcA',
     },
     -- Keybindings (can be `false`)
@@ -685,8 +691,8 @@ lualine_config = {
 --     sh = { 'bash' },
 --     c = { 'cppcheck' },
 --     html = { 'htmlhint' },
---     javascript = { 'quick-lint-js' },
---     typescript = { 'quick-lint-js' },
+--     javascript = { 'oxlint' },
+--     typescript = { 'oxlint' },
 -- }
 --
 -- lint.linters.ty = {
@@ -727,8 +733,8 @@ lualine_config = {
 local treesitter = require('nvim-treesitter')
 
 local languages = { 'bash', 'c', 'css', 'cpp', 'fortran', 'go', 'html', 'java',
-    'javascript', 'json', 'lua', 'markdown', 'markdown_inline', 'python',
-    'rust', 'superhtml', 'tsx', 'typescript', 'zsh'}
+    'javascript', 'json', 'latex', 'lua', 'markdown', 'markdown_inline', 'python',
+    'rust', 'tsx', 'typescript', 'zsh'}
 
 treesitter.setup()
 
