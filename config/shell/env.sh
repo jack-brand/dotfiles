@@ -6,6 +6,16 @@ export PATH="$HOME/.local/bin:$PATH"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
+if command -v flatpak >/dev/null 2>&1; then
+    if [[ -d "/var/lib/flatpak/exports/share" ]]; then
+        export XDG_DATA_DIRS="/var/lib/flatpak/exports/share:$XDG_DATA_DIRS"
+    fi
+    if [[ -d "$HOME/.local/share/flatpak/exports/share" ]]; then
+        export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:$XDG_DATA_DIRS"
+    fi
+fi
+
+export XDG_DATA_DIRS
 
 export EDITOR="vim"
 export LANG=en_ZA.UTF-8
