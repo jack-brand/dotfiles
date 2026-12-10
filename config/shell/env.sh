@@ -1,6 +1,3 @@
-if [[ -d "$HOME/.local/share/cargo" ]]; then
-    export PATH="$PATH:$HOME/.local/share/cargo/bin"
-fi
 export PATH="$HOME/.local/bin:$PATH"
 
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -14,14 +11,13 @@ if command -v flatpak >/dev/null 2>&1; then
         export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:$XDG_DATA_DIRS"
     fi
 fi
-
 export XDG_DATA_DIRS
 
-export EDITOR="vim"
+export EDITOR="nvim"
 export LANG=en_ZA.UTF-8
 export PAGER="less"
 export MANPAGER="less"
-export VISUAL="vim"
+export VISUAL="nvim"
 
 export LESSHISTFILE="$XDG_CACHE_HOME/less_history"
 export PYTHON_HISTORY="$XDG_DATA_HOME/python/history"
@@ -55,9 +51,9 @@ latest_version() {
     for path in "$1"/*; do
         printf '%s\n' "${path##*/}"
     done |
-        grep -E '^[0-9]+(\.[0-9]+)+$' |
-        sort -V |
-        tail -n 1
+    grep -E '^[0-9]+(\.[0-9]+)+$' |
+    sort -V |
+    tail -n 1
 }
 
 # LHAPDF
@@ -83,8 +79,7 @@ if [[ -d "$HOME/.local/opt/pythia" ]]; then
     fi
 fi
 
-
-# MacOS
+# Homebrew
 if [[ "$(uname)" == "Darwin" ]]; then
     case "$(uname -m)" in
         "arm64")
@@ -99,20 +94,12 @@ if [[ "$(uname)" == "Darwin" ]]; then
             ;;
     esac
 
-    if [[ -d "$BREWDIR" ]]; then
-        if [[ -x "$BREWDIR/bin/brew" ]]; then
-            eval "$("$BREWDIR/bin/brew" shellenv)"
-        fi
+    if [[ -d "$BREWDIR/opt/vim/bin" ]]; then
+        export PATH="$BREWDIR/opt/vim/bin:$PATH"
+    fi
 
-        if [[ -d "$BREWDIR/opt/vim/bin" ]]; then
-            export PATH="$BREWDIR/opt/vim/bin:$PATH"
-        fi
-
-        if [[ -d "$BREWDIR/opt/llvm/bin" ]]; then
-            export PATH="$BREWDIR/opt/llvm/bin:$PATH"
-        fi
-
-        export HOMEBREW_NO_AUTO_UPDATE=1
+    if [[ -d "$BREWDIR/opt/llvm/bin" ]]; then
+        export PATH="$BREWDIR/opt/llvm/bin:$PATH"
     fi
 
     if [[ -d "/Applications/Wolfram.app/Contents/MacOS" ]]; then
@@ -120,6 +107,17 @@ if [[ "$(uname)" == "Darwin" ]]; then
     fi
 fi
 
+if [[ "$(uname)" == "Linux" ]]; then
+    BREWDIR="/home/linuxbrew/.linuxbrew"
+fi
+
+if [[ -x "$BREWDIR/bin/brew" ]]; then
+    eval "$("$BREWDIR/bin/brew" shellenv)"
+    export HOMEBREW_NO_AUTO_UPDATE=1
+    export HOMEBREW_NO_ANALYTICS=1
+fi
+
+# Python
 if ! command -v python &>/dev/null; then
     PYTHON="$(command -v python3)"
     if [[ -n "$PYTHON" ]]; then
@@ -128,6 +126,10 @@ if ! command -v python &>/dev/null; then
     fi
 fi
 
+# Rust
+if [[ -d "$HOME/.local/share/cargo/bin" ]]; then
+    export PATH="$PATH:$HOME/.local/share/cargo/bin"
+fi
 if [[ -f "$HOME/.cargo/env" ]]; then
     source "$HOME/.cargo/env"
 fi
