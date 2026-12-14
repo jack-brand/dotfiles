@@ -2,6 +2,7 @@
 -- Credit: bread <https://github.com/BreadOnPenguins/nvim>
 
 -- Local var access is more efficient than global var access
+---@diagnostic disable-next-line: undefined-global
 local vim = vim
 
 -- Experimental Lua module loader to decrease startup time
@@ -26,6 +27,7 @@ vim.pack.add({
     { src = 'https://github.com/emmanueltouzery/decisive.nvim' },
     { src = 'https://github.com/nvim-mini/mini.align' },
     { src = 'https://github.com/nvim-mini/mini.tabline' },
+    { src = 'https://github.com/stevearc/conform.nvim' },
 })
 
 
@@ -260,6 +262,7 @@ vim.opt.listchars = {
     extends = "›",
     precedes = "‹",
 }
+vim.opt.fillchars = { eob = ' ' }
 
 vim.opt.autocomplete = true
 vim.opt.complete:append('o')
@@ -379,32 +382,6 @@ vim.api.nvim_create_autocmd('TermOpen', {
     end,
 })
 
--- Lint and format Python files on save
-vim.api.nvim_create_autocmd('BufWritePre', {
-    pattern = '*.py',
-    callback = function(args)
-        local filename = vim.api.nvim_buf_get_name(args.buf)
-        local content = table.concat(
-            vim.api.nvim_buf_get_lines(args.buf, 0, -1, false),
-            '\n'
-        )
-
-        content = vim.fn.system({
-            'ruff', 'check', '--fix', '--exit-zero', '--quiet',
-            '--stdin-filename', filename, '-',
-        }, content)
-
-        content = vim.fn.system({
-            'ruff', 'format', '--stdin-filename', filename, '-',
-        }, content)
-
-        vim.api.nvim_buf_set_lines(
-            args.buf, 0, -1, false,
-            vim.split(content, '\n', { plain = true })
-        )
-    end,
-})
-
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(e)
         local client = assert(vim.lsp.get_client_by_id(e.data.client_id))
@@ -441,6 +418,38 @@ vim.lsp.enable({
     'oxlint',
     'texlab',
     'wolfram_lsp',
+})
+
+
+-- Formatting
+
+require('conform').setup({
+    formatters_by_ft = {
+        c = { 'clang-format' },
+        cpp = { 'clang-format' },
+        objc = { 'clang-format' },
+        lua = { 'stylua' },
+        python = { 'ruff_fix', 'ruff_format' },
+        rust = { 'rustfmt' },
+        javascript = { 'oxfmt' },
+        typescript = { 'oxfmt' },
+        json = { 'oxfmt' },
+        jsonc = { 'oxfmt' },
+        json5 = { 'oxfmt' },
+        tex = { 'tex-fmt' },
+        html = { 'superhtml' },
+        sh = { 'shfmt' },
+        bash = { 'shfmt' },
+        zsh = { 'shfmt' },
+        fortran = { 'findent' },
+        f90 = { 'findent' },
+        f95 = { 'findent' },
+        f03 = { 'findent' },
+        f08 = { 'findent' },
+    },
+    format_on_save = {
+        lsp_format = 'fallback',
+    }
 })
 
 
@@ -733,8 +742,8 @@ lualine_config = {
 local treesitter = require('nvim-treesitter')
 
 local languages = { 'bash', 'c', 'css', 'cpp', 'fortran', 'go', 'html', 'java',
-    'javascript', 'json', 'latex', 'lua', 'markdown', 'markdown_inline', 'python',
-    'rust', 'tsx', 'typescript', 'zsh'}
+    'javascript', 'json', 'latex', 'lua', 'markdown', 'markdown_inline',
+    'python', 'rust', 'tsx', 'typescript', 'zsh' }
 
 treesitter.setup()
 

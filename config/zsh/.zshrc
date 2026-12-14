@@ -10,7 +10,6 @@ autoload -Uz vcs_info
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd vcs_info
 
-
 # History
 
 HISTFILE="$XDG_CACHE_HOME/zsh/zsh_history"
@@ -18,30 +17,28 @@ HISTCONTROL=ignoreboth
 HISTSIZE=5000
 SAVEHIST=5000
 
-
 # Options
 
-setopt append_history  # history: append instead of overwrite
-setopt inc_append_history  # history: append when commands are executed
-setopt share_history  # history: share across sessions
+setopt append_history     # history: append instead of overwrite
+setopt inc_append_history # history: append when commands are executed
+setopt share_history      # history: share across sessions
 setopt histignorealldups  # history: don't append duplicates
 unsetopt correct_all
-setopt interactive_comments  # allow comments in shell
-setopt auto_param_slash  # completion: append '/' to instead of ' '
-setopt no_case_glob no_case_match  # completion: case insensitive
-setopt prompt_subst  # prompt: 
-unsetopt prompt_sp  # prompt: don't automatically clean lines
-setopt globdots  # include dotfiles
-setopt extended_glob  # match '~', '#', and '^'
-stty stop undef # disable accidental <ctrl>+s
+setopt interactive_comments       # allow comments in shell
+setopt auto_param_slash           # completion: append '/' to instead of ' '
+setopt no_case_glob no_case_match # completion: case insensitive
+setopt prompt_subst               # prompt:
+unsetopt prompt_sp                # prompt: don't automatically clean lines
+setopt globdots                   # include dotfiles
+setopt extended_glob              # match '~', '#', and '^'
+stty stop undef                   # disable accidental <ctrl>+s
 
-zstyle ":completion:*" menu no  # completion: menu is unnecessary because of fzf-tab
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33  # completion: colorize menu
-zstyle ':completion:*' squeeze-slashes false # completion: allow /*/ expansion
+zstyle ":completion:*" menu no                                 # completion: menu is unnecessary because of fzf-tab
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # completion: colorize menu
+zstyle ':completion:*' squeeze-slashes false                   # completion: allow /*/ expansion
 
 zstyle ':vcs_info:git:*' formats '%b'
 zstyle ':vcs_info:git:*' actionformats '%b|%a'
-
 
 # Plugins
 
@@ -62,7 +59,6 @@ HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND=(bg=1)
 bindkey '^k' history-substring-search-up
 bindkey '^j' history-substring-search-down
 
-
 # Keybinds
 
 bindkey '^a' beginning-of-line
@@ -70,7 +66,6 @@ bindkey '^e' end-of-line
 bindkey '^b' backward-word
 bindkey '^w' forward-word
 bindkey '^h' backward-kill-word
-
 
 # Prompt
 
@@ -104,23 +99,12 @@ PS1+=$'\n'
 # prompt_char
 PS1+='%F{2}%#%f '
 
-
 # External programs
-
-# if command -v zoxide &>/dev/null; then
-#     zoxide() {
-#         unfunction zoxide
-#         eval "$(command zoxide init zsh)"
-#         command zoxide "$@"
-#     }
-# fi
 
 if command -v direnv &>/dev/null; then
     eval "$(direnv hook zsh)"
 fi
 
-
 # Aliases
 
 source "$XDG_CONFIG_HOME/shell/aliases.sh"
-

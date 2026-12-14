@@ -14,7 +14,7 @@ fi
 export XDG_DATA_DIRS
 
 export EDITOR="nvim"
-export LANG=en_ZA.UTF-8
+export LANG="en_ZA.UTF-8"
 export PAGER="less"
 export MANPAGER="less"
 export VISUAL="nvim"
@@ -24,6 +24,7 @@ export PYTHON_HISTORY="$XDG_DATA_HOME/python/history"
 
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
 export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
+export PYTHONIOENCODING="utf8"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
@@ -32,16 +33,16 @@ export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
 
 export LESS="--raw-control-chars --quit-if-one-screen --no-init --use-color"
 
-export LESS_TERMCAP_md=$'\e[1;33m'  # bold -> bold, yellow
-export LESS_TERMCAP_so=$'\e[30;43m' # standout -> black, yellow background
-export LESS_TERMCAP_us=$'\e[34m'    # underline -> blue
-export LESS_TERMCAP_mr=$'\e[7m'     # reverse -> reverse
-export LESS_TERMCAP_mh=$'\e[2m'     # dim -> dim
-export LESS_TERMCAP_mb=$'\e[5m'     # blink -> blink
-
-export LESS_TERMCAP_me=$'\e[0m'     # end all
-export LESS_TERMCAP_se=$'\e[0m'     # end standout
-export LESS_TERMCAP_ue=$'\e[0m'     # end underline
+export LESS_TERMCAP_md="$(printf '\e[1;33m' )" # bold -> bold, yellow
+export LESS_TERMCAP_so="$(printf '\e[30;43m')" # standout -> black, yellow background
+export LESS_TERMCAP_us="$(printf '\e[34m'   )" # underline -> blue
+export LESS_TERMCAP_mr="$(printf '\e[7m'    )" # reverse -> reverse
+export LESS_TERMCAP_mh="$(printf '\e[2m'    )" # dim -> dim
+export LESS_TERMCAP_mb="$(printf '\e[5m'    )" # blink -> blink
+ 
+export LESS_TERMCAP_me="$(printf '\e[0m'    )" # end all
+export LESS_TERMCAP_se="$(printf '\e[0m'    )" # end standout
+export LESS_TERMCAP_ue="$(printf '\e[0m'    )" # end underline
 
 export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git/*"'
 export FZF_DEFAULT_OPTS="--multi --wrap --style minimal --color 16 --height 30%"

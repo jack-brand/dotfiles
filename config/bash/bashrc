@@ -1,13 +1,11 @@
 # If not running interactively, do nothing
 [[ -n $PS1 ]] || return
 
-
 # Options
 
 shopt -s cdspell
 shopt -s checkwinsize
 shopt -s extglob
-
 
 # History
 
@@ -15,7 +13,6 @@ HISTFILE="$XDG_CACHE_HOME/bash_history"
 HISTCONTROL=ignoredups
 HISTSIZE=5000
 HISTFILESIZE=5000
-
 
 # Completion
 
@@ -26,7 +23,6 @@ fi
 if [[ -f "$XDG_CONFIG_HOME/bash/bash_completion" ]]; then
     source "$XDG_CONFIG_HOME/bash/bash_completion"
 fi
-
 
 # Prompt
 
@@ -58,7 +54,6 @@ PS1+=$'\n'
 
 # prompt_char
 PS1+='\e[0;32m\$\e[0m '
-
 
 # Aliases
 
