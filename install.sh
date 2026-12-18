@@ -1,30 +1,28 @@
 #!/usr/bin/env bash
 
 # This script symlinks config files to `~/` and `~/.config/`.
-# To update the config files, simply execute `git pull` in
-# this REPO_DIR.
 
 # Author: Jack Brand <74jdvb@gmail.com> <https://github.com/jack-brand>
 # Credit: Dave Eddy <dave@daveeddy.com> <https://github.com/bahamas10/dotfiles>
 
-set -euo pipefail
+set -o pipefail
 
 THIS_SCRIPT_NAME="${0##*/}"
 
 YES=false
 while (($#)); do
     case "$1" in
-        "-y"|"--yes")
-            YES=true
-            ;;
-        "--jack")
-            JACK=true
-            ;;
-        *)
-            printf '%s: Unknown option: %s\n' \
-                "$THIS_SCRIPT_NAME" "$1" >&2
-            exit 1
-            ;;
+    "-y" | "--yes")
+        YES=true
+        ;;
+    "--jack")
+        JACK=true
+        ;;
+    *)
+        printf '%s: Unknown option: %s\n' \
+            "$THIS_SCRIPT_NAME" "$1" >&2
+        exit 1
+        ;;
     esac
     shift
 done
@@ -103,8 +101,7 @@ for name in 'zshrc' 'zprofile' 'zshenv'; do
     fi
 done
 
-printf 'export ZDOTDIR=\"%s\"\n' "$ZSH_DIR" > "$HOME/.zshenv"
-
+printf 'export ZDOTDIR=\"%s\"\n' "$ZSH_DIR" >"$HOME/.zshenv"
 
 ZSH_PLUG_DIR="$XDG_DATA_HOME/zsh"
 mkdir -p "$ZSH_PLUG_DIR"
@@ -140,7 +137,7 @@ replace "$REPO_DIR/config/gh/config.yml" \
 SPOTATUI_DIR="$XDG_CONFIG_HOME/spotatui"
 mkdir -p "$SPOTATUI_DIR"
 
-printf 'behavior:\n  enable_global_song_count: true' > "$SPOTATUI_DIR/config.yml"
+printf 'behavior:\n  enable_global_song_count: true' >"$SPOTATUI_DIR/config.yml"
 
 # Other
 
@@ -155,9 +152,9 @@ for path in "$REPO_DIR/config"/*; do
 
     replace "$path" "$XDG_CONFIG_HOME/$name"
 
-	if [[ "$name" == 'bat' ]] && command -v bat >/dev/null 2>&1; then
-		bat cache --build
-	fi
+    if [[ "$name" == 'bat' ]] && command -v bat >/dev/null 2>&1; then
+        bat cache --build
+    fi
 done
 
 # Bin
@@ -186,9 +183,9 @@ THEME_DIR="$XDG_DATA_HOME/themes"
 mkdir -p "$THEME_DIR"
 
 for repo_path in "$REPO_DIR/themes"/*; do
-	name="${repo_path##*/}"
-	path="$THEME_DIR/$name"
-	replace "$repo_path" "$path"
+    name="${repo_path##*/}"
+    path="$THEME_DIR/$name"
+    replace "$repo_path" "$path"
 done
 
 # MacOS

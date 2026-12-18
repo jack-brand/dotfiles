@@ -5,9 +5,7 @@
 # <https://github.com/mathiasbynens/dotfiles/blob/master/.osx>
 # <https://github.com/mathiasbynens/dotfiles>
 
-set -euo pipefail
-
-SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+set -o pipefail
 
 defaults() {
     echo defaults "$@"
@@ -34,11 +32,12 @@ defaults write -g PMPrintingExpandedStateForPrint2 -bool true
 # Misc
 defaults write -g AppleMiniaturizeOnDoubleClick -bool false
 defaults write -g NSDocumentSaveNewDocumentsToCloud -bool false
-defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
 defaults write -g NSDisableAutomaticTermination -bool true
 defaults write -g NSTextShowsControlCharacters -bool true
+defaults write -g AppleFontSmoothing -int 1
+defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+defaults write com.apple.universalaccess reduceTransparency -bool false
 defaults write com.apple.CrashReporter DialogType -string "none"
-default write -g AppleFontSmoothing -int 1
 
 # Login
 sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo HostName
@@ -50,7 +49,7 @@ defaults write com.apple.screensaver askForPasswordDelay -int 0
 
 # Locale
 defaults write -g AppleLanguages -array "en-ZA" "en-GB"
-defaults write -g AppleLocale -string "en-ZA@currency=ZAR"
+defaults write -g AppleLocale -string "en_ZA@currency=ZAR"
 defaults write -g AppleMeasurementUnits -string "Centimeters"
 defaults write -g AppleMetricUnits -bool true
 
@@ -86,10 +85,7 @@ defaults write com.apple.AppleMultitouchTrackpad UserPreferences -bool true
 # Printer
 defaults write com.apple.print.PrintingPrefs 'Quit When Finished' -bool true
 
-# Mission Control
-defaults write com.apple.dock mru-spaces -bool false
-
-# Dock
+# Dock & Mission Control
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock orientation -string bottom
 defaults write com.apple.dock show-recents -bool false
@@ -195,7 +191,6 @@ defaults write com.apple.HIToolbox AppleDictationAutoEnable -bool false
 defaults write com.apple.menuextra.clock FlashDateSeparators -bool false
 defaults write com.apple.menuextra.clock IsAnalog -bool false
 defaults write com.apple.menuextra.clock Show24Hour -bool true
-defaults write com.apple.menuextra.clock ShowAMPM -bool true
 defaults write com.apple.menuextra.clock ShowDate -bool true
 defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
 defaults write com.apple.menuextra.clock ShowSeconds -bool true
@@ -261,11 +256,11 @@ if app_exists "Rectangle"; then
 fi
 
 # Spotlight
-defaults write com.apple.lookup lookupEnabled -dict-add suggestionsEnabled -bool no
-sudo defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
+defaults write com.apple.lookup lookupEnabled -dict-add suggestionsEnabled -bool false
+# sudo defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
 
 # Safari
-default write com.apple.Safari UniversalSearchEnabled -bool false
+defaults write com.apple.Safari UniversalSearchEnabled -bool false
 defaults write com.apple.Safari SuppressSearchSuggestions -bool true
 defaults write com.apple.Safari WebKitTabToLinksPreferenceKey -bool true
 defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2TabsToLinks -bool true
@@ -303,5 +298,3 @@ defaults write com.apple.mail SpellCheckingBehavior -string "NoSpellCheckingEnab
 
 killall Dock Finder
 echo 'Restarted Dock and Finder'
-
-true
